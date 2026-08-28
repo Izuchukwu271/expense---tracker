@@ -4,6 +4,11 @@ const expenseName = document.getElementById("expenseName");
 const expenseAmount = document.getElementById("expenseAmount")
 const expenseContainer = document.getElementById("expenses")
 const addButton = document.getElementById("addExpense");
+const editModal = document.getElementById("editModal");
+const editName = document.getElementById("editName");
+const editAmount = document.getElementById("editAmount");
+const cancelEdit = document.getElementById("cancelEdit");
+const saveEdit = document.getElementById("saveEdit");
 
 function renderExpenses(){
     let expenseHTML = "";
@@ -36,9 +41,6 @@ function renderExpenses(){
 
  }
 
-
- 
-
 addButton.addEventListener("click", function(){
 
     if(expenseName.value === "" || expenseAmount.value === 0|| expenseAmount.value<0){
@@ -65,9 +67,6 @@ addButton.addEventListener("click", function(){
 });
 
 
-
-
-
 function deleteExpense(index){
 
     expenses.splice(index,1);
@@ -78,14 +77,35 @@ function deleteExpense(index){
 
 }
 
+let editingIndex = null;
+
 function editExpense(index){
-    const newName = prompt("Enter the new expense name:");
-    const newAmount = Number(prompt("Enter the new amount:"));
+    editingIndex = index;
     
-    expenses[index].name = newName;
-    expenses[index].amount = newAmount;
+    editName.value = expenses[index].name;
+    editAmount.value = expenses[index].amount;
+
+    editModal.style.display="flex";
+    
+}
+
+saveEdit.addEventListener("click", function(){
+    const newName = editName.value.trim();
+    const newAmount = Number(editAmount.value);
+
+    if(newName === "" || newAmount <= 0){
+        alert("please enter a valid name and amount.");
+        return;
+    }
+    expenses[editingIndex].name = newName;
+    expenses[editingIndex].amount = newAmount;
 
     localStorage.setItem("expenses", JSON.stringify(expenses));
+    editModal.style.display = "none";
 
     renderExpenses();
-}
+});
+
+cancelEdit.addEventListener("click", function(){
+    editModal.style.display = "none";
+});
