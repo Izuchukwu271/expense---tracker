@@ -1,0 +1,140 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.app {
+    max-width: 700px;
+    margin: auto;
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.app-header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.app-header p {
+    color: #666;
+}
+
+.expense-form {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.expense-form input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.expense-form button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.expense-summary {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.expense-summary h2 {
+    margin-bottom: 10px;
+}
+
+#totalAmount {
+    font-size: 36px;
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+.expense-list {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.expense-list h2 {
+    margin-bottom: 20px;
+}
+.expense-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: #f9fafb;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.expense-item button{
+    border: none;
+    background: none;
+    cursor: pointer;
+    font: size 18px; ;
+    padding: 5px;
+    transition: 0.2s;
+}
+.expense-item button:hover{
+    transform: scale(1.15);
+}
+.expense-amount{
+    font-weight: bold;
+}
+.expense-form button{
+    padding: 12px 20px;
+    border:none;
+    border-radius:8px ;
+    cursor: pointer;
+    font-weight:bold ;
+    font-size: 16px;
+    background: #222;
+    color:white;
+    transition: 0.2s;
+}
+.expense-form button:hover{
+    transform: translateY(-2px);
+}
+
+@media (max-width:600px){
+    body{
+        padding: 20px,10px;
+    }
+    .app-header h1{
+        font-size: 28px;
+    }
+    .expense-form{
+        flex-direction: column;
+    }
+    .expense-form input,
+    .expense-form button{
+        width: 100%;
+    }
+}

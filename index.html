@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <header class="app-header">
+            <h1>💰 Expense Tracker</h1>
+            <p>Track your spending easily.</p>
+        </header>
+
+        <section class="expense-form">
+
+            <input 
+                type="text" 
+                id="expenseName"
+                placeholder="Expense name"
+            >
+
+            <input 
+                type="number" 
+                id="expenseAmount"
+                placeholder="Amount"
+            >
+
+            <button id="addExpense">
+                Add Expense
+            </button>
+
+        </section>
+
+        <section class="expense-summary">
+
+            <h2>Total Expenses</h2>
+
+            <p>
+                <span id="totalAmount">0</span> FCFA
+            </p>
+
+        </section>
+
+        <section class="expense-list">
+
+            <h2>My Expenses</h2>
+
+            <div id="expenses">
+                <!-- Expenses will appear here -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
