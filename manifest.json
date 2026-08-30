@@ -1,0 +1,17 @@
+{
+    "name" : "Expense Trancker",
+    "short_name" : "Expenses",
+    "start_url" : "./index.html",
+    "display" : "standalone",
+    "background color" : "#f4f6f8",
+    "theme_color" : "#222222",
+    "description": "A simple app to track daily expenses.",
+    
+     "icons": [
+        {
+            "src": "icon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
